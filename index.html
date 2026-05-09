@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hava Araçlarında Kontrol Yüzeyleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0f1a;
+    --card: #141826;
+    --card2: #1c2236;
+    --orange: #ff8c42;
+    --green: #3dd68c;
+    --purple: #a78bfa;
+    --blue: #60a5fa;
+    --yellow: #fbbf24;
+    --pink: #f472b6;
+    --red: #f87171;
+    --text: #e8eaf0;
+    --muted: #7a84a0;
+    --border: #252d48;
+    --glow-blue: rgba(96,165,250,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(160deg, #0d1f3c 0%, #0c0f1a 55%);
+    padding: 52px 24px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% -10%, rgba(96,165,250,0.2) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+  }
+  .star-field {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: twinkle var(--d,3s) ease-in-out infinite var(--delay,0s);
+  }
+  @keyframes twinkle { 0%,100%{opacity:0.2} 50%{opacity:0.8} }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(96,165,250,0.12);
+    border: 1px solid rgba(96,165,250,0.3);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--blue);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero-plane {
+    font-size: 72px;
+    animation: float 3.5s ease-in-out infinite;
+    display: block;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 24px rgba(96,165,250,0.5));
+  }
+  @keyframes float {
+    0%,100%{transform:translateY(0) rotate(-4deg);}
+    50%{transform:translateY(-14px) rotate(4deg);}
+  }
+  .hero h1 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 8px;
+    line-height: 1.15;
+  }
+  .hero p { color: var(--muted); font-size: 1rem; margin-top: 6px; }
+
+  /* ===== SUNUM MODU BANNER ===== */
+  .anlatim-banner {
+    background: linear-gradient(90deg, rgba(167,139,250,0.12), rgba(96,165,250,0.12));
+    border-top: 1px solid rgba(167,139,250,0.2);
+    border-bottom: 1px solid rgba(96,165,250,0.2);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .anlatim-banner span { font-size: 0.88rem; font-weight: 700; color: var(--purple); }
+  .mode-toggle {
+    display: flex;
+    gap: 8px;
+  }
+  .mode-btn {
+    padding: 6px 16px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mode-btn.active { background: rgba(167,139,250,0.15); border-color: var(--purple); color: var(--purple); }
+
+  /* ===== NAV TABS ===== */
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 14px 16px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1.5px solid transparent;
+    border-bottom: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    position: relative;
+    bottom: -1px;
+  }
+  .tab-btn.active {
+    border-color: var(--border);
+    color: var(--blue);
+    background: var(--card);
+    border-bottom: 2px solid var(--card);
+  }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+  .tab-btn.test-btn.active { color: var(--pink); }
+
+  /* ===== SECTIONS ===== */
+  .section { display: none; padding: 28px 16px 60px; max-width: 700px; margin: 0 auto; }
+  .section.active { display: block; animation: fadeUp 0.35s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ===== ANLATIM KUTUSU ===== */
+  .anlatim-box {
+    background: linear-gradient(135deg, rgba(167,139,250,0.08) 0%, rgba(96,165,250,0.06) 100%);
+    border: 2px solid rgba(167,139,250,0.25);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .anlatim-box::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, rgba(167,139,250,0.15), transparent 70%);
+    border-radius: 50%;
+  }
+  .anlatim-box.hidden { display: none; }
+  .anlatim-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .anlatim-icon {
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    background: rgba(167,139,250,0.2);
+    border: 1.5px solid rgba(167,139,250,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .anlatim-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 900;
+    color: var(--purple);
+    margin-bottom: 2px;
+  }
+  .anlatim-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #fff;
+  }
+  .anlatim-text {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: #c5cadc;
+  }
+  .anlatim-text strong { color: #fff; }
+  .anlatim-text em { color: var(--yellow); font-style: normal; font-weight: 700; }
+  .anlatim-steps {
+    list-style: none;
+    margin-top: 10px;
+  }
+  .anlatim-steps li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+    color: #c5cadc;
+    line-height: 1.55;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(167,139,250,0.25);
+    color: var(--purple);
+    font-size: 0.72rem;
+    font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .anlatim-highlight {
+    background: rgba(251,191,36,0.08);
+    border-left: 3px solid var(--yellow);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: #d4b24c;
+    font-weight: 700;
+  }
+  .anlatim-highlight::before { content: '💡 '; }
+
+  /* ===== SEC TITLE ===== */
+  .sec-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .badge-orange { background: rgba(255,140,66,0.15); color: var(--orange); border: 1px solid rgba(255,140,66,0.4); }
+  .badge-green  { background: rgba(61,214,140,0.15); color: var(--green);  border: 1px solid rgba(61,214,140,0.4); }
+  .badge-purple { background: rgba(167,139,250,0.15); color: var(--purple); border: 1px solid rgba(167,139,250,0.4); }
+  .badge-blue   { background: rgba(96,165,250,0.15);  color: var(--blue);   border: 1px solid rgba(96,165,250,0.4); }
+  .badge-pink   { background: rgba(244,114,182,0.15); color: var(--pink);   border: 1px solid rgba(244,114,182,0.4); }
+  .sec-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; margin-top: 4px; }
+
+  /* ===== EKSEN KARTLARI ===== */
+  .axes-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .axis-card {
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 2px solid;
+  }
+  .axis-card .ax-icon { font-size: 1.5rem; margin-bottom: 6px; display: block; }
+  .axis-card h4 { font-size: 0.8rem; font-weight: 900; margin-bottom: 3px; }
+  .axis-card p { font-size: 0.7rem; color: var(--muted); line-height: 1.4; }
+  .ax-orange { background: rgba(255,140,66,0.07); border-color: rgba(255,140,66,0.3); }
+  .ax-orange h4 { color: var(--orange); }
+  .ax-green  { background: rgba(61,214,140,0.07); border-color: rgba(61,214,140,0.3); }
+  .ax-green h4  { color: var(--green); }
+  .ax-purple { background: rgba(167,139,250,0.07); border-color: rgba(167,139,250,0.3); }
+  .ax-purple h4 { color: var(--purple); }
+
+  /* ===== PLANE ANIM ===== */
+  .plane-anim-area {
+    background: linear-gradient(135deg, #0e1929, #0c0f1a);
+    border-radius: 18px;
+    padding: 22px 16px 16px;
+    text-align: center;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .plane-anim-area::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(96,165,250,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .plane-anim-area svg { max-width: 100%; }
+  .anim-label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-top: 10px;
+    min-height: 20px;
+    transition: color 0.3s;
+  }
+
+  /* ===== SIM AREA ===== */
+  .sim-area {
+    background: var(--card2);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1.5px solid var(--border);
+  }
+  .sim-title {
+    font-size: 0.82rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .sim-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sim-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .sim-btn:hover { background: rgba(96,165,250,0.1); border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+  .sim-btn.active-btn { background: rgba(96,165,250,0.15); border-color: var(--blue); color: var(--blue); }
+  .sim-result {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(61,214,140,0.08);
+    border: 1px solid rgba(61,214,140,0.25);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--green);
+    animation: fadeUp 0.3s ease;
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-weight: 900;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+  .card p + p { margin-top: 8px; }
+
+  /* ===== DETAIL SECTION ===== */
+  .detail-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .detail-tab {
+    padding: 9px 16px;
+    border-radius: 50px;
+    border: 2px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    transition: all 0.2s;
+  }
+  .detail-tab .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .detail-tab[data-target="aileron"].active { border-color: var(--yellow); color: var(--yellow); background: rgba(251,191,36,0.1); }
+  .detail-tab[data-target="elevator"].active { border-color: var(--green); color: var(--green); background: rgba(61,214,140,0.1); }
+  .detail-tab[data-target="rudder"].active { border-color: var(--purple); color: var(--purple); background: rgba(167,139,250,0.1); }
+
+  .detail-panel { display: none; animation: fadeUp 0.3s ease; }
+  .detail-panel.active { display: block; }
+  .detail-card { border-radius: 18px; padding: 22px; margin-bottom: 14px; }
+  .aileron-card { background: rgba(251,191,36,0.06); border: 2px solid rgba(251,191,36,0.25); }
+  .elevator-card { background: rgba(61,214,140,0.06); border: 2px solid rgba(61,214,140,0.25); }
+  .rudder-card   { background: rgba(167,139,250,0.06); border: 2px solid rgba(167,139,250,0.25); }
+  .detail-card .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 900; margin-bottom: 6px; }
+  .detail-card h3 { font-family: 'Baloo 2', sans-serif; font-size: 1.3rem; font-weight: 800; margin-bottom: 12px; }
+  .detail-card p { font-size: 0.88rem; color: #b0b8cc; line-height: 1.7; margin-bottom: 10px; }
+  .fun-fact { background: rgba(255,255,255,0.04); border-radius: 12px; padding: 14px; margin-top: 12px; border: 1px solid rgba(255,255,255,0.07); }
+  .fun-fact .ff-title { font-size: 0.8rem; font-weight: 900; margin-bottom: 5px; }
+  .fun-fact p { font-size: 0.82rem; margin: 0; color: var(--muted); }
+
+  /* ===== PLANE DIAGRAM ===== */
+  .plane-diagram {
+    background: linear-gradient(135deg, #0e1929, #0c0f1a);
+    border-radius: 16px;
+    padding: 24px 16px 16px;
+    margin-bottom: 16px;
+    text-align: center;
+    border: 1.5px solid var(--border);
+  }
+  .diagram-hint { font-size: 0.8rem; color: var(--blue); margin-top: 10px; }
+
+  /* ===== DRONE ===== */
+  .drone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .drone-card {
+    background: var(--card2);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    transition: transform 0.2s;
+  }
+  .drone-card:hover { transform: translateY(-3px); }
+  .drone-card .d-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .drone-card h4 { font-weight: 900; font-size: 0.92rem; margin-bottom: 5px; }
+  .drone-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+  /* ===== KARŞILAŞTIRMA TABLOSU ===== */
+  .compare-table {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .compare-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .compare-table th {
+    background: var(--card2);
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 900;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(37,45,72,0.5);
+    background: var(--card);
+    color: #c5cadc;
+    font-weight: 600;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child { font-weight: 800; color: var(--text); }
+
+  /* ===== CG ===== */
+  .cg-wrap {
+    background: #161d30;
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .cg-title { font-weight: 900; font-size: 1rem; margin-bottom: 18px; text-align: center; color: var(--blue); }
+  .balance-scene { position: relative; height: 110px; margin-bottom: 8px; }
+  .balance-beam {
+    position: absolute;
+    left: 0; right: 0;
+    height: 14px;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #60a5fa, #3dd68c);
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.3s ease;
+  }
+  .cg-dot {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: #3b82f6;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    cursor: grab;
+    border: 3px solid #fff;
+    box-shadow: 0 0 12px rgba(59,130,246,0.6);
+    transition: left 0.15s, top 0.3s;
+    z-index: 2;
+  }
+  .triangle-pivot {
+    width: 0; height: 0;
+    border-left: 22px solid transparent;
+    border-right: 22px solid transparent;
+    border-top: 38px solid #ef4444;
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+  }
+  .cg-arrow-up {
+    position: absolute;
+    bottom: 38px; left: 50%;
+    transform: translateX(-50%);
+    color: #22c55e;
+    font-size: 1.4rem;
+    animation: pulseUp 1.5s ease-in-out infinite;
+  }
+  @keyframes pulseUp { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-5px)} }
+  .cg-labels { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+  .cg-slider { width: 100%; margin: 8px 0; accent-color: #3b82f6; }
+  .cg-status { text-align: center; font-weight: 800; font-size: 0.88rem; padding: 10px 14px; border-radius: 12px; margin-top: 8px; transition: all 0.3s; }
+  .cg-ok   { background: rgba(61,214,140,0.12); color: var(--green); border: 1px solid rgba(61,214,140,0.3); }
+  .cg-warn { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+
+  /* ===== QUIZ ===== */
+  .q-progress-bar { height: 6px; background: var(--card2); border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
+  .q-progress-fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--purple), var(--blue)); transition: width 0.4s ease; }
+  .q-counter { font-size: 0.78rem; font-weight: 800; color: var(--muted); margin-bottom: 8px; text-align: right; }
+  .q-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+  .q-text { font-weight: 800; font-size: 1rem; margin-bottom: 16px; line-height: 1.5; color: #fff; }
+  .q-opt {
+    width: 100%;
+    text-align: left;
+    padding: 13px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: rgba(255,255,255,0.02);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+    display: block;
+    position: relative;
+  }
+  .q-opt:hover { border-color: var(--blue); background: rgba(96,165,250,0.08); transform: translateX(4px); }
+  .q-opt.correct { border-color: var(--green); background: rgba(61,214,140,0.1); color: var(--green); }
+  .q-opt.wrong   { border-color: var(--red); background: rgba(248,113,113,0.1); color: var(--red); }
+  .q-feedback {
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-top: 8px;
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+  .q-feedback.show { display: block; }
+  .q-fb-correct { background: rgba(61,214,140,0.1); color: var(--green); border: 1px solid rgba(61,214,140,0.3); }
+  .q-fb-wrong   { background: rgba(248,113,113,0.1); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+  .quiz-score {
+    text-align: center;
+    padding: 32px 24px;
+    background: var(--card);
+    border-radius: 18px;
+    display: none;
+    animation: fadeUp 0.4s ease;
+    border: 1.5px solid var(--border);
+  }
+  .score-emoji { font-size: 3.5rem; margin-bottom: 12px; display: block; }
+  .quiz-score h3 { font-family:'Baloo 2',sans-serif; font-size:1.5rem; margin-bottom: 8px; }
+  .quiz-score p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+  .restart-btn {
+    margin-top: 20px;
+    padding: 13px 32px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 4px 20px rgba(96,165,250,0.3);
+  }
+  .restart-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width: 380px) {
+    .axes-row { grid-template-columns: 1fr; }
+    .drone-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="star-field" id="stars"></div>
+  <div class="hero-badge">✈️ Ortaokul Havacılık Dersi</div>
+  <span class="hero-plane">🛩️</span>
+  <h1>Hava Araçlarında<br>Kontrol Yüzeyleri</h1>
+  <p>Uçaklar nasıl yön değiştirir? Gelin birlikte keşfedelim! 🚀</p>
+</div>
+
+<!-- ANLATIM MODU TOGGLE -->
+<div class="anlatim-banner">
+  <span>🎓 Anlatım modu:</span>
+  <div class="mode-toggle">
+    <button class="mode-btn active" onclick="setMode('anlatim',this)" id="btnAnlatim">📖 Açıklamalı</button>
+    <button class="mode-btn" onclick="setMode('pratik',this)" id="btnPratik">⚡ Pratik</button>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showSection('roll',this)">🔄 Roll</button>
+  <button class="tab-btn" onclick="showSection('pitch',this)">⬆️ Pitch</button>
+  <button class="tab-btn" onclick="showSection('yaw',this)">↩️ Yaw</button>
+  <button class="tab-btn" onclick="showSection('detail',this)">🔍 Detaylar</button>
+  <button class="tab-btn" onclick="showSection('drone',this)">🚁 Drone</button>
+  <button class="tab-btn" onclick="showSection('agirlik',this)">⚖️ Ağırlık</button>
+  <button class="tab-btn test-btn" onclick="showSection('quiz',this)">🧠 Test</button>
+</div>
+
+<!-- ==================== ROLL ==================== -->
+<div id="sec-roll" class="section active">
+  <div class="sec-title">🔄 Yuvarlanma (Roll) <span class="badge badge-orange">Kanatçık</span></div>
+  <div class="sec-desc">Uçağın sağa ya da sola yatması — tıpkı bir bisikletçinin viraj alması gibi!</div>
+
+  <!-- ANLATIM KUTUSU -->
+  <div class="anlatim-box" id="anlatim-roll">
+    <div class="anlatim-header">
+      <div class="anlatim-icon">📐</div>
+      <div>
+        <div class="anlatim-label">🎓 Öğretmen Notu</div>
+        <div class="anlatim-title">Boyuna Eksen Etrafında Dönme</div>
+      </div>
+    </div>
+    <div class="anlatim-text">
+      Uçaklar üç farklı eksende hareket eder. <strong>Yuvarlanma (Roll)</strong>, uçağın tam ortasından geçen <em>boyuna eksen</em> etrafında gerçekleşir — yani burundan kuyruğa uzanan hayali çizgi etrafında.<br><br>
+      Bunu şöyle düşünelim: uçağı bir kalem gibi yatay tutun. Kalemi etrafında döndürdüğünüzde olan hareket, yuvarlanmadır!
+    </div>
+    <ul class="anlatim-steps">
+      <li><span class="step-num">1</span> Pilot sağ kolu geri çektiğinde <strong>sol kanatçık yukarı, sağ kanatçık aşağı</strong> iner.</li>
+      <li><span class="step-num">2</span> Aşağıdaki kanatçık daha fazla hava keserek <strong>o kanatta kaldırma kuvveti artar</strong>.</li>
+      <li><span class="step-num">3</span> Uçak, kaldırma kuvvetinin fazla olduğu tarafa — yani <strong>sağa yatar</strong>.</li>
+    </ul>
+    <div class="anlatim-highlight">
+      Kanatçıklar her zaman ters yönde hareket eder! Biri aşağıdayken diğeri yukarıda olmak zorundadır.
+    </div>
+  </div>
+
+  <!-- EKSENLER -->
+  <div class="axes-row">
+    <div class="axis-card ax-orange">
+      <span class="ax-icon">🔄</span>
+      <h4>Roll (Yuvarlanma)</h4>
+      <p>Boyuna eksen<br>Kanatçık kontrolü</p>
+    </div>
+    <div class="axis-card ax-green" style="opacity:0.5">
+      <span class="ax-icon">⬆️</span>
+      <h4>Pitch (Yunuslama)</h4>
+      <p>Yan eksen<br>Elevator kontrolü</p>
+    </div>
+    <div class="axis-card ax-purple" style="opacity:0.5">
+      <span class="ax-icon">↩️</span>
+      <h4>Yaw (Sapma)</h4>
+      <p>Dikey eksen<br>Rudder kontrolü</p>
+    </div>
+  </div>
+
+  <!-- PLANE ANİMASYON -->
+  <div class="plane-anim-area">
+    <svg id="planeRoll" viewBox="0 0 300 160" width="280" xmlns="http://www.w3.org/2000/svg" style="transition:transform 0.5s cubic-bezier(.34,1.56,.64,1)">
+      <ellipse cx="150" cy="80" rx="90" ry="14" fill="#60a5fa"/>
+      <polygon points="240,80 262,74 262,86" fill="#3b82f6"/>
+      <polygon id="wingL" points="150,75 78,46 78,68 150,86" fill="#fbbf24" opacity="0.9"/>
+      <polygon id="wingR" points="150,75 222,46 222,68 150,86" fill="#fbbf24" opacity="0.9"/>
+      <rect id="ailL" x="80" y="56" width="26" height="11" rx="3" fill="#f97316"/>
+      <rect id="ailR" x="194" y="56" width="26" height="11" rx="3" fill="#f97316"/>
+      <polygon points="60,68 38,52 38,70" fill="#93c5fd"/>
+      <polygon points="60,82 38,88 38,82" fill="#93c5fd"/>
+      <line x1="40" y1="80" x2="260" y2="80" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.4"/>
+      <text x="250" y="74" font-size="9" fill="#fbbf24" font-family="Nunito" opacity="0.7">eksen</text>
+      <!-- labels -->
+      <text x="78" y="44" font-size="8" fill="#f97316" font-family="Nunito" font-weight="bold">aileron</text>
+      <text x="194" y="44" font-size="8" fill="#f97316" font-family="Nunito" font-weight="bold">aileron</text>
+    </svg>
+    <div class="anim-label" id="rollLabel" style="color:var(--muted)">Aşağıdaki butonlara bas 👇</div>
+  </div>
+
+  <div class="sim-area">
+    <div class="sim-title">🎮 Kanatçığı kontrol et</div>
+    <div class="sim-btns">
+      <button class="sim-btn" onclick="doRoll('left')">◀ Sola Yat</button>
+      <button class="sim-btn" onclick="doRoll('neutral')">— Düz Uç</button>
+      <button class="sim-btn" onclick="doRoll('right')">Sağa Yat ▶</button>
+    </div>
+    <div class="sim-result" id="rollResult">Butonlardan birine bas ve uçağın nasıl hareket ettiğini izle!</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--orange)">🛫 Gerçek Hayatta Nasıl Hissedilir?</div>
+    <p>Yolcu uçağına bindiğinde ve uçak yavaşça bir tarafa yattığında — işte bu yuvarlanma hareketidir! Pilot kanatçıkları kullanarak viraj alır. Sen de bir sonraki uçuşunda pencerenin dışına bak — eğer uçak yatıyorsa, kanatçıklar çalışıyor demektir.</p>
+  </div>
+</div>
+
+<!-- ==================== PITCH ==================== -->
+<div id="sec-pitch" class="section">
+  <div class="sec-title">⬆️ Yunuslama (Pitch) <span class="badge badge-green">Yatay Dümen</span></div>
+  <div class="sec-desc">Uçağın burnunu yukarı veya aşağı hareket ettirmesi — yükseliş ve alçalış!</div>
+
+  <div class="anlatim-box" id="anlatim-pitch">
+    <div class="anlatim-header">
+      <div class="anlatim-icon">📐</div>
+      <div>
+        <div class="anlatim-label">🎓 Öğretmen Notu</div>
+        <div class="anlatim-title">Yan Eksen Etrafında Dönme</div>
+      </div>
+    </div>
+    <div class="anlatim-text">
+      <strong>Yunuslama (Pitch)</strong>, uçağın <em>yan ekseni</em> etrafındaki hareketidir. Yan eksen, uçağın kanatlarından geçen hayali bir çizgidir — bir kanat ucundan diğerine.<br><br>
+      Bu hareketi şöyle hayal et: uçağın burnunu ipe bağlayıp ip aşağıya çekersen burun aşağıya iner; yukarıya çekersen burun kalkar. İşte yatay dümen (elevator) bu görevi yapar!
+    </div>
+    <ul class="anlatim-steps">
+      <li><span class="step-num">1</span> Pilot kontrol kolunu <strong>geriye çektiğinde</strong> yatay dümen yukarı kalkar.</li>
+      <li><span class="step-num">2</span> Kuyruğun üst kısmında artan hava basıncı kuyruğu <strong>aşağı bastırır</strong>.</li>
+      <li><span class="step-num">3</span> Kuyruk aşağıya gidince uçağın burnu <strong>yukarı kalkar</strong> — uçak tırmanışa geçer!</li>
+    </ul>
+    <div class="anlatim-highlight">
+      Kuyruğu aşağı bastırmak = Burnu yukarı kaldırmak. Kaldıraç prensibi gibi çalışır!
+    </div>
+  </div>
+
+  <div class="plane-anim-area">
+    <svg id="planePitch" viewBox="0 0 300 160" width="280" xmlns="http://www.w3.org/2000/svg">
+      <g id="pitchGroup" style="transform-origin:150px 80px; transition: transform 0.5s cubic-bezier(.34,1.56,.64,1)">
+        <ellipse cx="150" cy="80" rx="90" ry="14" fill="#60a5fa"/>
+        <polygon points="240,80 262,74 262,86" fill="#3b82f6"/>
+        <polygon points="150,75 78,46 78,68 150,86" fill="#fbbf24" opacity="0.9"/>
+        <polygon points="150,75 222,46 222,68 150,86" fill="#fbbf24" opacity="0.9"/>
+        <polygon points="60,68 38,54 38,68" fill="#3dd68c"/>
+        <polygon points="60,82 38,82 38,94" fill="#3dd68c"/>
+        <rect id="elevBar" x="36" y="67" width="24" height="14" rx="3" fill="#22c55e"/>
+        <line x1="40" y1="80" x2="260" y2="80" stroke="#3dd68c" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.4"/>
+        <text x="248" y="74" font-size="9" fill="#3dd68c" font-family="Nunito" opacity="0.7">eksen</text>
+        <text x="2" y="62" font-size="8" fill="#22c55e" font-family="Nunito" font-weight="bold">elevator</text>
+      </g>
+    </svg>
+    <div class="anim-label" id="pitchLabel" style="color:var(--muted)">Yatay dümeni kontrol et 👇</div>
+  </div>
+
+  <div class="sim-area">
+    <div class="sim-title">🎮 Yatay Dümeni kontrol et</div>
+    <div class="sim-btns">
+      <button class="sim-btn" onclick="doPitch('up')">⬆ Burnu Kaldır</button>
+      <button class="sim-btn" onclick="doPitch('neutral')">— Düz Uç</button>
+      <button class="sim-btn" onclick="doPitch('down')">⬇ Burnu Eğ</button>
+    </div>
+    <div class="sim-result" id="pitchResult">Butonlardan birine bas ve uçağın nasıl hareket ettiğini izle!</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--green)">🛬 İniş ve Kalkışta Ne Olur?</div>
+    <p>Uçak kalkışta burnunu yukarı kaldırmak için yatay dümeni yukarı konumuna alır. Pilot bunu kontrol kolu çekerek yapar. İnişte ise burun hafifçe aşağı eğilerek piste doğru kontrollü bir alçalış yapılır.</p>
+    <p>Eğer yatay dümen arızalanırsa uçak ne yükselebilir ne alçalabilir — bu yüzden bu yüzey kritik önem taşır!</p>
+  </div>
+</div>
+
+<!-- ==================== YAW ==================== -->
+<div id="sec-yaw" class="section">
+  <div class="sec-title">↩️ Sapma (Yaw) <span class="badge badge-purple">Dikey Dümen</span></div>
+  <div class="sec-desc">Uçağın burnunu sağa ya da sola çevirmesi — tıpkı arabanın direksiyonu gibi!</div>
+
+  <div class="anlatim-box" id="anlatim-yaw">
+    <div class="anlatim-header">
+      <div class="anlatim-icon">📐</div>
+      <div>
+        <div class="anlatim-label">🎓 Öğretmen Notu</div>
+        <div class="anlatim-title">Dikey Eksen Etrafında Dönme</div>
+      </div>
+    </div>
+    <div class="anlatim-text">
+      <strong>Sapma (Yaw)</strong>, uçağın <em>dikey ekseni</em> etrafındaki hareketidir. Dikey eksen, uçağın tam ortasından geçen ve aşağıdan yukarıya uzanan hayali bir çizgidir.<br><br>
+      Bunu bir atlıkarınca gibi düşün — ama yukarıdan baktığında. Dikey dümen (rudder) kuyruğun dikey yüzeyi olup sağa veya sola dönerek uçağın burnunu o yöne çevirir.
+    </div>
+    <ul class="anlatim-steps">
+      <li><span class="step-num">1</span> Pilot <strong>sağ pedalı</strong> bastığında dikey dümen sağa döner.</li>
+      <li><span class="step-num">2</span> Sağa dönen dümen kuyruk tarafına hava basar ve <strong>kuyruk sola kayar</strong>.</li>
+      <li><span class="step-num">3</span> Kuyruk sola gidince uçağın burnu <strong>sağa döner</strong>.</li>
+    </ul>
+    <div class="anlatim-highlight">
+      Önemli Not: Dikey dümen tek başına dönüş yapmaz! Gerçek bir virajda pilot aynı anda hem kanatçık hem de dikey dümen kullanır.
+    </div>
+  </div>
+
+  <div class="plane-anim-area">
+    <svg id="planeYaw" viewBox="0 0 300 180" width="260" xmlns="http://www.w3.org/2000/svg">
+      <g id="yawGroup" style="transform-origin:150px 90px; transition: transform 0.5s cubic-bezier(.34,1.56,.64,1)">
+        <text x="130" y="16" font-size="9" fill="#60a5fa" font-family="Nunito">BURUN</text>
+        <ellipse cx="150" cy="100" rx="14" ry="80" fill="#60a5fa"/>
+        <polygon points="150,20 140,34 160,34" fill="#3b82f6"/>
+        <ellipse cx="150" cy="98" rx="88" ry="10" fill="#fbbf24" opacity="0.7"/>
+        <rect id="rudderRect" x="140" y="158" width="20" height="16" rx="3" fill="#a78bfa"/>
+        <line x1="150" y1="20" x2="150" y2="174" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.4"/>
+        <text x="158" y="165" font-size="8" fill="#a78bfa" font-family="Nunito" font-weight="bold">rudder</text>
+        <text x="142" y="176" font-size="9" fill="#8890a6" font-family="Nunito">KUYRUK</text>
+        <text x="54" y="100" font-size="8" fill="#fbbf24" font-family="Nunito" font-weight="bold">kanat</text>
+        <text x="226" y="100" font-size="8" fill="#fbbf24" font-family="Nunito" font-weight="bold">kanat</text>
+      </g>
+    </svg>
+    <div class="anim-label" id="yawLabel" style="color:var(--muted)">Dikey dümeni kontrol et 👇 (Üstten görünüm)</div>
+  </div>
+
+  <div class="sim-area">
+    <div class="sim-title">🎮 Dikey Dümeni kontrol et</div>
+    <div class="sim-btns">
+      <button class="sim-btn" onclick="doYaw('left')">◀ Sola Sap</button>
+      <button class="sim-btn" onclick="doYaw('neutral')">— Düz Uç</button>
+      <button class="sim-btn" onclick="doYaw('right')">Sağa Sap ▶</button>
+    </div>
+    <div class="sim-result" id="yawResult">Butonlardan birine bas ve uçağın nasıl hareket ettiğini izle!</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--purple)">🌀 Koordineli Dönüş Nedir?</div>
+    <p>Gerçek bir dönüşte pilot aynı anda üç şey yapar: <strong>kanatçık ile yatma</strong>, <strong>rudder ile sapma</strong> ve <strong>elevator ile burun açısını koruma</strong>. Bu üçünü aynı anda dengeli kullanmaya "koordineli dönüş" denir — ve bunu öğrenmek pilotaj eğitiminin en önemli parçasıdır!</p>
+  </div>
+</div>
+
+<!-- ==================== DETAIL ==================== -->
+<div id="sec-detail" class="section">
+  <div class="sec-title">🔍 Kontrol Yüzeyleri <span class="badge badge-blue">Detaylar</span></div>
+
+  <div class="anlatim-box" id="anlatim-detail">
+    <div class="anlatim-header">
+      <div class="anlatim-icon">✈️</div>
+      <div>
+        <div class="anlatim-label">🎓 Özet Bilgi</div>
+        <div class="anlatim-title">Üç Ana Kontrol Yüzeyi</div>
+      </div>
+    </div>
+    <div class="anlatim-text">
+      Tüm geleneksel uçaklarda <strong>üç temel kontrol yüzeyi</strong> bulunur. Bunlar birbirinden farklı eksenlerde çalışır ve pilota uçağı tam olarak kontrol etme imkânı tanır. Aşağıdan birini seçip detaylıca incele!
+    </div>
+  </div>
+
+  <div class="detail-tabs">
+    <button class="detail-tab active" data-target="aileron" onclick="showDetail('aileron',this)">
+      <span class="dot" style="background:var(--yellow)"></span> Kanatçık (Aileron)
+    </button>
+    <button class="detail-tab" data-target="elevator" onclick="showDetail('elevator',this)">
+      <span class="dot" style="background:var(--green)"></span> Yatay Dümen
+    </button>
+    <button class="detail-tab" data-target="rudder" onclick="showDetail('rudder',this)">
+      <span class="dot" style="background:var(--purple)"></span> Dikey Dümen
+    </button>
+  </div>
+
+  <div id="detail-aileron" class="detail-panel active">
+    <div class="detail-card aileron-card">
+      <div class="label" style="color:var(--yellow)">BİRİNCİL KONTROL — YUVARLANMA (ROLL)</div>
+      <h3 style="color:var(--yellow)">🟡 Kanatçık (Aileron)</h3>
+      <p>Kanatçıklar, her iki kanadın <strong>dış kenarlarında</strong> bulunur. "Aileron" kelimesi Fransızcadan gelir ve "küçük kanat" anlamına taşır.</p>
+      <p>Bir kanatçık aşağı inerken diğeri yukarı çıkar — <strong>diferansiyel hareket</strong> denir buna. Bu sayede uçak sağa veya sola yatarak dönüş yapabilir.</p>
+      <div class="fun-fact">
+        <div class="ff-title" style="color:var(--yellow)">💡 Biliyor muydun?</div>
+        <p>Büyük yolcu uçaklarında her kanatta 2 kanatçık bulunur! Düşük hızda ikisi birden çalışır, yüksek hızda sadece içtekiler kullanılır — çünkü yüksek hızda dış kanatçıklar çok güçlü olur ve kanada zarar verebilir!</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="detail-elevator" class="detail-panel">
+    <div class="detail-card elevator-card">
+      <div class="label" style="color:var(--green)">BİRİNCİL KONTROL — YUNUSLAMA (PITCH)</div>
+      <h3 style="color:var(--green)">🟢 Yatay Dümen (Elevatör)</h3>
+      <p>Yatay dümen, uçağın <strong>yatay dengeleyicisinin</strong> (horizontal stabilizer) arka kenarına takılıdır. Yukarı ya da aşağı hareket ederek burnun kalkmasını ya da eğilmesini sağlar.</p>
+      <p>Eğer yatay dümen arızalanırsa uçak yükseklik değiştiremez — bu yüzden birçok uçakta yedek sistemler mevcuttur.</p>
+      <div class="fun-fact">
+        <div class="ff-title" style="color:var(--green)">💡 Biliyor muydun?</div>
+        <p>Bazı modern savaş uçaklarında yatay dümen yerine <strong>tüm kuyruk yüzeyi</strong> hareket eder. Buna "all-moving tail" (stabilator) denir — çok daha hassas kontrol sağlar!</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="detail-rudder" class="detail-panel">
+    <div class="detail-card rudder-card">
+      <div class="label" style="color:var(--purple)">BİRİNCİL KONTROL — SAPMA (YAW)</div>
+      <h3 style="color:var(--purple)">🟣 Dikey Dümen (Rudder)</h3>
+      <p>Dikey dümen, dikey sabitleyicinin (vertical stabilizer) arka kenarına monte edilmiş <strong>hareketli bir yüzeydir</strong>. Uçağın burnunu sağa ya da sola çevirir.</p>
+      <p>Dönüşlerde kanatçıkları dengeler. Ayrıca yan rüzgar (crosswind) iniş-kalkışlarında hayati önem taşır!</p>
+      <div class="fun-fact">
+        <div class="ff-title" style="color:var(--purple)">💡 Biliyor muydun?</div>
+        <p>Boeing 747'nin dikey dümeni yaklaşık <strong>13 metre yüksekliğindedir</strong> — neredeyse 4 katlı bir bina kadar! O kadar büyük bir yüzeyi hareket ettirmek için güçlü hidrolik sistemler gerekir.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plane diagram -->
+  <div class="plane-diagram" style="margin-top:8px">
+    <svg viewBox="0 0 360 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="180" cy="75" rx="110" ry="16" fill="#60a5fa"/>
+      <polygon points="290,75 318,68 318,82" fill="#3b82f6"/>
+      <polygon points="180,68 90,38 90,62 180,82" fill="#fbbf24" opacity="0.85"/>
+      <polygon points="180,68 270,38 270,62 180,82" fill="#fbbf24" opacity="0.85"/>
+      <rect x="93" y="45" width="30" height="15" rx="3" fill="#f97316"/>
+      <rect x="237" y="45" width="30" height="15" rx="3" fill="#f97316"/>
+      <polygon points="70,66 46,54 46,66" fill="#22c55e"/>
+      <polygon points="70,82 46,82 46,94" fill="#22c55e"/>
+      <polygon points="70,58 46,36 55,58" fill="#a78bfa"/>
+      <text x="94" y="42" font-size="9" fill="#f97316" font-family="Nunito" font-weight="bold">Kanatçık</text>
+      <text x="238" y="42" font-size="9" fill="#f97316" font-family="Nunito" font-weight="bold">Kanatçık</text>
+      <text x="2" y="62" font-size="9" fill="#22c55e" font-family="Nunito" font-weight="bold">Yatay</text>
+      <text x="2" y="72" font-size="9" fill="#22c55e" font-family="Nunito" font-weight="bold">Dümen</text>
+      <text x="2" y="42" font-size="9" fill="#a78bfa" font-family="Nunito" font-weight="bold">Dikey</text>
+      <text x="2" y="52" font-size="9" fill="#a78bfa" font-family="Nunito" font-weight="bold">Dümen</text>
+      <text x="158" y="70" font-size="9" fill="#93c5fd" font-family="Nunito" font-weight="bold">Gövde</text>
+      <text x="148" y="34" font-size="9" fill="#fbbf24" font-family="Nunito" font-weight="bold">Kanat</text>
+    </svg>
+    <div class="diagram-hint">ℹ️ Uçağın üstten görünümü — tüm kontrol yüzeyleri işaretlenmiş</div>
+  </div>
+
+  <!-- Özet Tablosu -->
+  <div class="compare-table">
+    <table>
+      <tr>
+        <th>Yüzey</th>
+        <th>Eksen</th>
+        <th>Hareket</th>
+        <th>Konum</th>
+      </tr>
+      <tr>
+        <td>🟡 Kanatçık</td>
+        <td>Boyuna</td>
+        <td>Yuvarlanma (Roll)</td>
+        <td>Kanat dış kenarı</td>
+      </tr>
+      <tr>
+        <td>🟢 Yatay Dümen</td>
+        <td>Yanal</td>
+        <td>Yunuslama (Pitch)</td>
+        <td>Yatay kuyruk</td>
+      </tr>
+      <tr>
+        <td>🟣 Dikey Dümen</td>
+        <td>Dikey</td>
+        <td>Sapma (Yaw)</td>
+        <td>Dikey kuyruk</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== DRONE ==================== -->
+<div id="sec-drone" class="section">
+  <div class="sec-title">🚁 Çok Rotorlu Araçlar <span class="badge badge-green">Drone</span></div>
+  <div class="sec-desc">Dronlar kontrol yüzeyleri yerine motor hızlarını değiştirerek manevra yapar!</div>
+
+  <div class="anlatim-box" id="anlatim-drone">
+    <div class="anlatim-header">
+      <div class="anlatim-icon">🚁</div>
+      <div>
+        <div class="anlatim-label">🎓 Öğretmen Notu</div>
+        <div class="anlatim-title">Kontrol Yüzeysiz Uçuş</div>
+      </div>
+    </div>
+    <div class="anlatim-text">
+      Bir quadcopter (4 motorlu drone), sabit kanatlı uçaklardan temelden farklı çalışır. Kanatçık, elevator ve rudder gibi kontrol yüzeyleri yoktur. Bunların yerine <strong>dört motorun hızı birbirinden bağımsız olarak</strong> değiştirilir.<br><br>
+      Bu sisteme <em>diferansiyel itki kontrolü</em> denir. İnanılmaz basit ama son derece etkili!
+    </div>
+    <ul class="anlatim-steps">
+      <li><span class="step-num">1</span> <strong>Yükselme:</strong> 4 motor aynı anda hızlanır → itki artar → drone yükselir.</li>
+      <li><span class="step-num">2</span> <strong>Roll/Pitch:</strong> Bir taraftaki motorlar yavaşlar → o taraf alçalır → drone yatar.</li>
+      <li><span class="step-num">3</span> <strong>Yaw:</strong> Çapraz motorlar farklı hızda döner → tork farkı → drone kendi ekseni etrafında döner.</li>
+    </ul>
+    <div class="anlatim-highlight">
+      Quadcopter motorlarının ikisi saat yönünde, ikisi ters saat yönünde döner — bu sayede tork dengesi sağlanır!
+    </div>
+  </div>
+
+  <div class="drone-grid">
+    <div class="drone-card">
+      <div class="d-icon">⬆️</div>
+      <h4>Yükselme / Alçalma</h4>
+      <p>4 motor birlikte hızlanır (yükselme) veya yavaşlar (alçalma). "Throttle" komutu.</p>
+    </div>
+    <div class="drone-card">
+      <div class="d-icon">🔄</div>
+      <h4>Yuvarlanma (Roll)</h4>
+      <p>Sol motorlar yavaşlar, sağ motorlar hızlanır → drone sola yatar ve o yöne hareket eder.</p>
+    </div>
+    <div class="drone-card">
+      <div class="d-icon">↕️</div>
+      <h4>Yunuslama (Pitch)</h4>
+      <p>Ön motorlar yavaşlar, arka motorlar hızlanır → drone öne eğilir ve ileri uçar.</p>
+    </div>
+    <div class="drone-card">
+      <div class="d-icon">🌀</div>
+      <h4>Sapma (Yaw)</h4>
+      <p>Saat yönünde dönen çapraz çift hızlanır → drone kendi etrafında saat yönünün tersine döner.</p>
+    </div>
+  </div>
+
+  <div class="compare-table">
+    <table>
+      <tr>
+        <th>Araç</th>
+        <th>Kontrol Yöntemi</th>
+        <th>Yaw Nasıl?</th>
+      </tr>
+      <tr>
+        <td>✈️ Sabit Kanat</td>
+        <td>Kontrol yüzeyleri</td>
+        <td>Dikey dümen (rudder)</td>
+      </tr>
+      <tr>
+        <td>🚁 Helikopter</td>
+        <td>Rotor pali açısı</td>
+        <td>Kuyruk rotoru</td>
+      </tr>
+      <tr>
+        <td>🚁 Quadcopter</td>
+        <td>Motor hızları</td>
+        <td>Tork farkı</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--blue)">🚁 Helikopter Nasıl Manevra Yapar?</div>
+    <p>Helikopterlerde <strong>ana rotor</strong> pallerinin açısı değiştirilerek yön verilir — buna "pitch" kontrolü denir. Kuyruk rotoru ise ana rotora karşı oluşan dönme kuvvetini (tork) dengeler. Kuyruk rotoru hızlandırılarak sapma (yaw) hareketi sağlanır.</p>
+  </div>
+</div>
+
+<!-- ==================== AĞIRLIK ==================== -->
+<div id="sec-agirlik" class="section">
+  <div class="sec-title">⚖️ Ağırlık Merkezi <span class="badge badge-purple">CG</span></div>
+  <div class="sec-desc">Ağırlık merkezi (CG), uçağın denge noktasıdır. Yanlış yerde olursa uçak dengesini kaybeder!</div>
+
+  <div class="anlatim-box" id="anlatim-agirlik">
+    <div class="anlatim-header">
+      <div class="anlatim-icon">⚖️</div>
+      <div>
+        <div class="anlatim-label">🎓 Öğretmen Notu</div>
+        <div class="anlatim-title">Ağırlık Merkezi (Center of Gravity)</div>
+      </div>
+    </div>
+    <div class="anlatim-text">
+      <strong>Ağırlık merkezi (CG)</strong>, bir cismin tüm ağırlığının tek bir noktada toplandığı kabul edilen yerdir. Uçaklar için bu nokta çok önemlidir çünkü kaldırma kuvveti bu noktaya göre denge sağlar.<br><br>
+      Bunu şöyle düşün: bir kalemim var ve onu parmağımın üzerinde dengelemek istiyorum. Parmağımı tam orta noktaya koyduğumda kalem düşmez — işte o nokta kalemin ağırlık merkezidir!
+    </div>
+    <ul class="anlatim-steps">
+      <li><span class="step-num">1</span> CG <strong>çok öne</strong> kaçarsa: burun aşağı düşer, uçağı kaldırmak için daha fazla elevator gerekir.</li>
+      <li><span class="step-num">2</span> CG <strong>çok arkaya</strong> kaçarsa: uçak kontrolsüz kalkar, son derece tehlikeli!</li>
+      <li><span class="step-num">3</span> CG <strong>doğru yerde</strong> olursa: uçak dengeli uçar, az yakıt harcar, kolay kontrol edilir.</li>
+    </ul>
+    <div class="anlatim-highlight">
+      Üreticiler, her uçak için "izin verilen CG aralığı" belirler. Pilot uçuş öncesi bu hesabı mutlaka yapmak zorundadır!
+    </div>
+  </div>
+
+  <div class="cg-wrap">
+    <div class="cg-title">⚖️ Ağırlık Merkezini Kaydır</div>
+    <div class="cg-labels">
+      <span>◀ Çok Önde</span>
+      <span>✅ Güvenli Bölge</span>
+      <span>Çok Geride ▶</span>
+    </div>
+    <div class="balance-scene">
+      <div class="balance-beam" id="beamEl">
+        <div class="cg-dot" id="cgDot"></div>
+        <div class="cg-arrow-up">▲</div>
+        <div class="triangle-pivot"></div>
+      </div>
+    </div>
+    <input type="range" class="cg-slider" id="cgSlider" min="10" max="90" value="50" oninput="updateCG(this.value)">
+    <div class="cg-status cg-ok" id="cgStatus">✅ CG mükemmel konumda! Uçak dengeli ve güvenli uçar.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--yellow)">📐 Model Uçakta CG Nasıl Bulunur?</div>
+    <p>Model uçağı parmaklarınızın üstüne, kanat hücum kenarından yaklaşık <strong>%25-30</strong> geride bir noktaya koyun. Uçak dengede durduğunda o nokta ağırlık merkezidir. Kalemle işaretleyebilirsiniz!</p>
+    <p>Eğer burun aşağı düşüyorsa: öne ağırlık eklenmeli veya batarya geriye alınmalı. Kuyruk düşüyorsa: tam tersi!</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="color:var(--orange)">✈️ Gerçek Uçaklarda Yolcu Yeri Neden Önemli?</div>
+    <p>Uçak doluluk oranına ve yolcuların nerede oturduğuna göre CG değişir! Bu yüzden havayolları bazen arka koltuklar dolmadan öndeki yolcuları kaydırır — güvenlik protokolüdür, tesadüf değil.</p>
+  </div>
+</div>
+
+<!-- ==================== QUIZ ==================== -->
+<div id="sec-quiz" class="section">
+  <div class="sec-title">🧠 Bilgini Test Et! <span class="badge badge-pink">7 Soru</span></div>
+
+  <div id="quizArea" class="quiz-area">
+    <div class="q-progress-bar"><div class="q-progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="q-counter" id="qCounter">0 / 7 tamamlandı</div>
+
+    <div class="q-card" id="q1">
+      <div class="q-text">1. Uçağın sağa ya da sola yatmasını hangi kontrol yüzeyi sağlar?</div>
+      <button class="q-opt" onclick="answer(this,'q1','wrong')">A) Yatay Dümen (Elevatör)</button>
+      <button class="q-opt" onclick="answer(this,'q1','correct')">B) Kanatçık (Aileron)</button>
+      <button class="q-opt" onclick="answer(this,'q1','wrong')">C) Dikey Dümen (Rudder)</button>
+      <button class="q-opt" onclick="answer(this,'q1','wrong')">D) Flap</button>
+      <div class="q-feedback q-fb-correct" id="fb1c">✅ Harika! Kanatçıklar yuvarlanma (roll) hareketini sağlar. Boyuna eksen etrafında dönerler.</div>
+      <div class="q-feedback q-fb-wrong" id="fb1w">❌ Değil! Kanatçıklar (aileron) kanatlarda bulunur ve yuvarlanmayı (roll) kontrol eder.</div>
+    </div>
+
+    <div class="q-card" id="q2">
+      <div class="q-text">2. Uçağın burnunu yukarı kaldırmak için hangi kontrol yüzeyini kullanırız?</div>
+      <button class="q-opt" onclick="answer(this,'q2','wrong')">A) Kanatçık (Aileron)</button>
+      <button class="q-opt" onclick="answer(this,'q2','correct')">B) Yatay Dümen (Elevatör)</button>
+      <button class="q-opt" onclick="answer(this,'q2','wrong')">C) Dikey Dümen (Rudder)</button>
+      <button class="q-opt" onclick="answer(this,'q2','wrong')">D) Slat</button>
+      <div class="q-feedback q-fb-correct" id="fb2c">✅ Süper! Yatay dümen (elevator) kuyrukta bulunur ve yunuslama (pitch) hareketini kontrol eder.</div>
+      <div class="q-feedback q-fb-wrong" id="fb2w">❌ Değil! Yatay dümen (elevator) burnu yukarı kaldırır. Kuyrukta bulunur.</div>
+    </div>
+
+    <div class="q-card" id="q3">
+      <div class="q-text">3. Sapma (Yaw) hareketi hangi eksen etrafında olur?</div>
+      <button class="q-opt" onclick="answer(this,'q3','wrong')">A) Boyuna eksen (burundan kuyruğa)</button>
+      <button class="q-opt" onclick="answer(this,'q3','wrong')">B) Yanal eksen (kanat ucundan uca)</button>
+      <button class="q-opt" onclick="answer(this,'q3','correct')">C) Dikey eksen (yukarıdan aşağıya)</button>
+      <div class="q-feedback q-fb-correct" id="fb3c">✅ Aferin! Sapma dikey eksen etrafında olur — tıpkı dönme kapısı gibi!</div>
+      <div class="q-feedback q-fb-wrong" id="fb3w">❌ Değil! Sapma (yaw) dikey eksen etrafında gerçekleşir ve dikey dümen (rudder) tarafından kontrol edilir.</div>
+    </div>
+
+    <div class="q-card" id="q4">
+      <div class="q-text">4. Bir quadcopter drone nasıl yükselir?</div>
+      <button class="q-opt" onclick="answer(this,'q4','wrong')">A) Kanatçıklarını aşağı indirir</button>
+      <button class="q-opt" onclick="answer(this,'q4','correct')">B) 4 motorun hızını birlikte artırır</button>
+      <button class="q-opt" onclick="answer(this,'q4','wrong')">C) Dikey dümeni açar</button>
+      <button class="q-opt" onclick="answer(this,'q4','wrong')">D) Ön motorları durdurur</button>
+      <div class="q-feedback q-fb-correct" id="fb4c">✅ Doğru! Dronlarda 4 motor birden hızlandığında yukarı kaldırma kuvveti artar.</div>
+      <div class="q-feedback q-fb-wrong" id="fb4w">❌ Değil! Drone kontrol yüzeyine sahip değil. 4 motorun hızını artırarak yükselir.</div>
+    </div>
+
+    <div class="q-card" id="q5">
+      <div class="q-text">5. Ağırlık merkezi (CG) çok geriye kaçarsa ne olur?</div>
+      <button class="q-opt" onclick="answer(this,'q5','wrong')">A) Uçak yavaşlar ama güvende kalır</button>
+      <button class="q-opt" onclick="answer(this,'q5','wrong')">B) Uçağın burnu aşağı düşer</button>
+      <button class="q-opt" onclick="answer(this,'q5','correct')">C) Uçak kontrolsüz kalkar, tehlikeli olur</button>
+      <div class="q-feedback q-fb-correct" id="fb5c">✅ Mükemmel! CG çok gerideyse uçak kararsız hale gelir — pilot kontrolü kaybedebilir!</div>
+      <div class="q-feedback q-fb-wrong" id="fb5w">❌ Değil! CG çok gerideyse uçak kontrolsüz kalkar. CG önde ise burun düşer.</div>
+    </div>
+
+    <div class="q-card" id="q6">
+      <div class="q-text">6. Kanatçıklar (aileron) nasıl hareket eder?</div>
+      <button class="q-opt" onclick="answer(this,'q6','wrong')">A) İkisi birden aynı anda aşağı iner</button>
+      <button class="q-opt" onclick="answer(this,'q6','correct')">B) Biri aşağıdayken diğeri yukarı çıkar</button>
+      <button class="q-opt" onclick="answer(this,'q6','wrong')">C) Sadece sağ kanatçık hareket eder</button>
+      <div class="q-feedback q-fb-correct" id="fb6c">✅ Süper! Kanatçıklar her zaman zıt yönde hareket eder — buna "diferansiyel hareket" denir.</div>
+      <div class="q-feedback q-fb-wrong" id="fb6w">❌ Değil! Kanatçıklar zıt yönde çalışır: biri aşağıda iken diğeri yukarıda olur.</div>
+    </div>
+
+    <div class="q-card" id="q7">
+      <div class="q-text">7. Gerçek bir virajda pilot hangi kontrol yüzeylerini aynı anda kullanır?</div>
+      <button class="q-opt" onclick="answer(this,'q7','wrong')">A) Sadece kanatçık yeterlidir</button>
+      <button class="q-opt" onclick="answer(this,'q7','wrong')">B) Sadece dikey dümen yeterlidir</button>
+      <button class="q-opt" onclick="answer(this,'q7','correct')">C) Kanatçık, rudder ve elevator birlikte kullanılır</button>
+      <div class="q-feedback q-fb-correct" id="fb7c">✅ Mükemmel! Koordineli dönüş için üç yüzey birlikte kullanılır — pilotajın en önemli becerisi budur!</div>
+      <div class="q-feedback q-fb-wrong" id="fb7w">❌ Değil! Koordineli dönüşte kanatçık (yatma), rudder (denge) ve elevator (burun açısı) birlikte çalışır.</div>
+    </div>
+  </div>
+
+  <div class="quiz-score" id="quizScore">
+    <span class="score-emoji" id="scoreEmoji">🎉</span>
+    <h3 id="scoreText"></h3>
+    <p id="scoreDesc"></p>
+    <button class="restart-btn" onclick="restartQuiz()">🔄 Tekrar Dene</button>
+  </div>
+</div>
+
+<footer>✈️ Hava Araçlarında Kontrol Yüzeyleri — Ortaokul Eğitim Materyali &nbsp;|&nbsp; Anlatım + Simülasyon</footer>
+
+<script>
+// ===== STARS =====
+(function(){
+  const sf = document.getElementById('stars');
+  for(let i=0;i<30;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--delay:${Math.random()*3}s`;
+    sf.appendChild(s);
+  }
+})();
+
+// ===== MODE =====
+let currentMode = 'anlatim';
+function setMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.anlatim-box').forEach(box=>{
+    box.classList.toggle('hidden', mode === 'pratik');
+  });
+}
+
+// ===== TABS =====
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+// ===== DETAIL TABS =====
+function showDetail(id, btn) {
+  document.querySelectorAll('.detail-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.detail-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('detail-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== ROLL =====
+function doRoll(dir) {
+  const g = document.getElementById('planeRoll');
+  const label = document.getElementById('rollLabel');
+  const result = document.getElementById('rollResult');
+  const ailL = document.getElementById('ailL');
+  const ailR = document.getElementById('ailR');
+  if(dir==='left') {
+    g.style.transform='rotate(22deg)';
+    ailL.setAttribute('y','48'); ailR.setAttribute('y','62');
+    label.style.color='var(--orange)';
+    label.textContent='Kanatçıklar çalışıyor — uçak SOLA yatıyor! 🔄';
+    result.textContent='◀ Sola yatış! Sol kanatçık yukarı ↑ (az kaldırma), Sağ kanatçık aşağı ↓ (fazla kaldırma) → uçak sola döner.';
+  } else if(dir==='right') {
+    g.style.transform='rotate(-22deg)';
+    ailL.setAttribute('y','62'); ailR.setAttribute('y','48');
+    label.style.color='var(--orange)';
+    label.textContent='Kanatçıklar çalışıyor — uçak SAĞA yatıyor! 🔄';
+    result.textContent='▶ Sağa yatış! Sağ kanatçık yukarı ↑ (az kaldırma), Sol kanatçık aşağı ↓ (fazla kaldırma) → uçak sağa döner.';
+  } else {
+    g.style.transform='rotate(0)';
+    ailL.setAttribute('y','56'); ailR.setAttribute('y','56');
+    label.style.color='var(--muted)';
+    label.textContent='Düz uçuş — kanatçıklar nötrde.';
+    result.textContent='▬ Düz uçuş! Her iki kanatçık aynı hizada — uçak dengeli gider.';
+  }
+}
+
+// ===== PITCH =====
+function doPitch(dir) {
+  const g = document.getElementById('pitchGroup');
+  const label = document.getElementById('pitchLabel');
+  const result = document.getElementById('pitchResult');
+  if(dir==='up') {
+    g.style.transform='rotate(-16deg)';
+    label.style.color='var(--green)';
+    label.textContent='Yatay dümen yukarı → burun kalkıyor → uçak YÜKSELİYOR! ⬆️';
+    result.textContent='⬆ Yükseliş! Yatay dümen yukarı → kuyruğu aşağı bastırır → burun kalkar → uçak tırmanır.';
+  } else if(dir==='down') {
+    g.style.transform='rotate(16deg)';
+    label.style.color='var(--green)';
+    label.textContent='Yatay dümen aşağı → burun eğiliyor → uçak ALÇALIYOR! ⬇️';
+    result.textContent='⬇ Alçalış! Yatay dümen aşağı → kuyruğu yukarı iter → burun eğilir → uçak iner.';
+  } else {
+    g.style.transform='rotate(0)';
+    label.style.color='var(--muted)';
+    label.textContent='Düz uçuş — yatay dümen nötrde.';
+    result.textContent='▬ Düz uçuş! Yatay dümen nötrde — burun ne yukarı ne aşağı.';
+  }
+}
+
+// ===== YAW =====
+function doYaw(dir) {
+  const g = document.getElementById('yawGroup');
+  const label = document.getElementById('yawLabel');
+  const result = document.getElementById('yawResult');
+  if(dir==='left') {
+    g.style.transform='rotate(-22deg)';
+    label.style.color='var(--purple)';
+    label.textContent='Dikey dümen sola → kuyruk sağa → burun SOLA dönüyor! ◀';
+    result.textContent='◀ Sola sapma! Rudder sola döner → kuyruğa sağdan hava basar → kuyruk sağa → burun sola döner.';
+  } else if(dir==='right') {
+    g.style.transform='rotate(22deg)';
+    label.style.color='var(--purple)';
+    label.textContent='Dikey dümen sağa → kuyruk sola → burun SAĞA dönüyor! ▶';
+    result.textContent='▶ Sağa sapma! Rudder sağa döner → kuyruğa soldan hava basar → kuyruk sola → burun sağa döner.';
+  } else {
+    g.style.transform='rotate(0)';
+    label.style.color='var(--muted)';
+    label.textContent='Düz uçuş — dikey dümen nötrde.';
+    result.textContent='▬ Düz uçuş! Dikey dümen nötrde — burun düz ilerler.';
+  }
+}
+
+// ===== CG =====
+function updateCG(val) {
+  val = parseInt(val);
+  const dot = document.getElementById('cgDot');
+  const beam = document.getElementById('beamEl');
+  const status = document.getElementById('cgStatus');
+  dot.style.left = val + '%';
+  // tilt beam
+  const tilt = (val - 50) * 0.4;
+  beam.style.transform = `translateY(-50%) rotate(${tilt}deg)`;
+  if(val >= 38 && val <= 62) {
+    status.textContent = '✅ CG mükemmel konumda! Uçak dengeli ve güvenli uçar.';
+    status.className = 'cg-status cg-ok';
+  } else if(val < 38) {
+    status.textContent = '⚠️ CG çok önde! Uçağın burnu aşağıya düşer, kontrol zorlaşır ve yakıt artar.';
+    status.className = 'cg-status cg-warn';
+  } else {
+    status.textContent = '🚨 CG çok geride! Uçak kontrolsüz kalkar — son derece tehlikeli!';
+    status.className = 'cg-status cg-warn';
+  }
+}
+updateCG(50);
+
+// ===== QUIZ =====
+let answers = {};
+let correctCount = 0;
+const totalQ = 7;
+
+function answer(btn, qid, type) {
+  if(answers[qid]) return;
+  answers[qid] = type;
+  const opts = btn.parentElement.querySelectorAll('.q-opt');
+  opts.forEach(o => o.style.pointerEvents='none');
+  btn.classList.add(type);
+  const qNum = qid.replace('q','');
+  if(type==='correct') {
+    document.getElementById('fb'+qNum+'c').classList.add('show');
+    correctCount++;
+  } else {
+    document.getElementById('fb'+qNum+'w').classList.add('show');
+    opts.forEach(o => { if(o.getAttribute('onclick').includes("'correct'")) o.classList.add('correct'); });
+  }
+  // update progress
+  const done = Object.keys(answers).length;
+  document.getElementById('progressFill').style.width = (done/totalQ*100)+'%';
+  document.getElementById('qCounter').textContent = done+' / '+totalQ+' tamamlandı';
+  if(done === totalQ) setTimeout(showScore, 900);
+}
+
+function showScore() {
+  document.getElementById('quizArea').style.display='none';
+  const scoreEl = document.getElementById('quizScore');
+  scoreEl.style.display='block';
+  const pct = correctCount/totalQ;
+  const emoji = pct===1?'🏆':pct>=0.7?'🎉':pct>=0.5?'👍':'😅';
+  const text = `${emoji} ${correctCount} / ${totalQ} Doğru`;
+  const desc = pct===1?'Muhteşem! Her şeyi mükemmel öğrendin. Gerçek bir pilot adayısın! ✈️'
+    : pct>=0.7?'Çok iyi! Neredeyse tam puan. Biraz daha çalışırsan uçursun!'
+    : pct>=0.5?'İyi başlangıç! Konuları tekrar gözden geçirip yeniden dene.'
+    : 'Henüz yolun başındasın! Anlatımları okuyup tekrar dene — başarabilirsin!';
+  document.getElementById('scoreEmoji').textContent=emoji;
+  document.getElementById('scoreText').textContent=text;
+  document.getElementById('scoreDesc').textContent=desc;
+}
+
+function restartQuiz() {
+  answers={}; correctCount=0;
+  document.getElementById('quizArea').style.display='block';
+  document.getElementById('quizScore').style.display='none';
+  document.getElementById('progressFill').style.width='0%';
+  document.getElementById('qCounter').textContent='0 / 7 tamamlandı';
+  document.querySelectorAll('.q-opt').forEach(o=>{
+    o.classList.remove('correct','wrong');
+    o.style.pointerEvents='auto';
+  });
+  document.querySelectorAll('.q-feedback').forEach(f=>f.classList.remove('show'));
+}
+</script>
+</body>
+</html>
